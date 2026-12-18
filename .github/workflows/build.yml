@@ -6,6 +6,8 @@ jobs:
     container: ps2dev/ps2dev:latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install make
+        run: apk add --no-cache make
       - name: Compile
         run: make
       - name: Upload ELF
